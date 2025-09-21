@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rooms>
+  <room>
+    <id>1</id>
+    <type>Presidential Suite</type>
+    <price>18000</price>
+    <description>Lavish suite with panoramic ocean views, private pool, and personal butler.</description>
+  </room>
+  <room>
+    <id>2</id>
+    <type>Royal Executive Suite</type>
+    <price>12000</price>
+    <description>Elegant suite with jacuzzi, city skyline views, and VIP lounge access.</description>
+  </room>
+  <room>
+    <id>3</id>
+    <type>Deluxe King Room</type>
+    <price>8000</price>
+    <description>Spacious room with king-size bed, premium amenities, and comfortable seating area.</description>
+  </room>
+</rooms>

@@ -1,0 +1,851 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Grandeur Hotel | Premium Experience</title>
+   
+    <style>
+        :root {
+            --primary: #c19a6b;
+            --secondary: #1a1a1a;
+            --light: #f8f5f0;
+            --dark: #2a2a2a;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+        
+        header.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+            padding: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .book-btn {
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .book-btn:hover {
+            background: #b08a5f;
+            transform: translateY(-2px);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('./img/1.png') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--light);
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        /* About Section */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Rooms Section */
+        .rooms {
+            background: #f5f2ec;
+        }
+        
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .room-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .room-card:hover .room-image img {
+            transform: scale(1.1);
+        }
+        
+        .room-details {
+            padding: 20px;
+        }
+        
+        .room-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .room-price {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .room-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .room-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .room-features i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        /* Amenities */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .amenity-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .amenity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .amenity-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .amenity-card h3 {
+            margin-bottom: 15px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('./img/2.png') no-repeat center center/cover;
+            color: var(--light);
+            text-align: center;
+        }
+        
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+        
+        .testimonial.active {
+            display: block;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* Booking Section */
+        .booking {
+            background: var(--secondary);
+            color: var(--light);
+            padding: 80px 0;
+        }
+        
+        .booking-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .booking-text {
+            flex: 1;
+        }
+        
+        .booking-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .booking-form {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-contact li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .booking-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: var(--secondary);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="scrolled">
+        <div class="container header-container">
+            <a href="#" class="logo">Luxury<span>Heaven</span></a>
+            
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#Home">Home</a></li>
+                <li><a href="#Rooms">Rooms &amp; Suites</a></li>
+                <li><a href="#Spa">Spa</a></li>
+                <li><a href="#Events">Events</a></li>
+                <li><a href="#Contact">Contact</a></li>
+            </ul>
+            </nav>
+<a href="booking.html">
+  <button class="book-btn">Book Now</button>
+</a>
+
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+     <section id="Home"></section>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Experience Unparalleled Luxury</h1>
+            <p>Indulge in the exquisite comfort of our 5-star hotel where every detail is crafted for your pleasure</p>
+            <a href="#Rooms">
+        <button class="book-btn">Explore Our Rooms</button>
+        </a>
+        </div>
+    </section>
+    </section>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Our Hotel</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>A Legacy of Excellence</h3>
+                    <p>Nestled in the heart of the city, Luxury Grandeur Hotel has been providing exceptional hospitality since 1998. Our commitment to excellence has earned us numerous awards and the loyalty of distinguished guests from around the world.</p>
+                    <p>With breathtaking architecture, interiors designed by renowned artists, and service that anticipates your every need, we create experiences that linger in your memory long after your stay.</p>
+                    <button class="book-btn" style="margin-top: 20px;">Discover More</button>
+                </div>
+                
+                <div class="about-image">
+                    <img src="./img/3.png" alt="Hotel Lobby">
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Rooms Section -->
+     <section id="Rooms">
+    <section class="section rooms">
+        <div class="container">
+            <div class="section-title">
+                <h2>Rooms &amp; Suites</h2>
+            </div>
+
+            
+            <div class="rooms-grid">
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="./img/1.png" alt="Deluxe Room">
+                    </div>
+                    <div class="room-details">
+                        <h3>Deluxe king Room</h3>
+                        <p class="room-price">From  ₹8000/night</p>
+                        <ul class="room-features">
+                            <li><i class="fas fa-check"></i> King Size Bed</li>
+                            <li><i class="fas fa-check"></i> City View</li>
+                            <li><i class="fas fa-check"></i> Marble Bathroom</li>
+                            <li><i class="fas fa-check"></i> Premium Amenities</li>
+                        </ul>
+                         <a href="Deluxe-room.html">
+                        <button class="book-btn">Book Now</button>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Executive Suite">
+                    </div>
+                    <div class="room-details">
+                        <h3>royal Executive Suite</h3>
+                        <p class="room-price">From  ₹12000/night</p>
+                        <ul class="room-features">
+                            <li><i class="fas fa-check"></i> Separate Living Area</li>
+                            <li><i class="fas fa-check"></i> Panoramic Views</li>
+                            <li><i class="fas fa-check"></i> Luxury Bath Amenities</li>
+                            <li><i class="fas fa-check"></i> Personalized Service</li>
+                        </ul>
+                        <a href="Executive.html">
+                        <button class="book-btn">Book Now</button>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Presidential Suite">
+                    </div>
+                    <div class="room-details">
+                        <h3>Presidential Suite</h3>
+                        <p class="room-price">From ₹18000/night</p>
+                        <ul class="room-features">
+                            <li><i class="fas fa-check"></i> Expansive Living Space</li>
+                            <li><i class="fas fa-check"></i> Private Terrace</li>
+                            <li><i class="fas fa-check"></i> Jacuzzi</li>
+                            <li><i class="fas fa-check"></i> 24/7 Butler Service</li>
+                        </ul>
+                        <a href="Presidential.html">
+                           <button class="book-btn">Book Now</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Amenities Section -->
+     <section id="Spa">
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Premium Amenities</h2>
+            </div>
+            
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Luxury Spa</h3>
+                    <p>Indulge in rejuvenating treatments at our world-class spa sanctuary.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Gourmet Dining</h3>
+                    <p>Experience culinary excellence at our award-winning restaurants.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h3>Infinity Pool</h3>
+                    <p>Relax in our stunning rooftop pool with panoramic city views.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Fitness Center</h3>
+                    <p>Stay active in our state-of-the-art fitness facility with personal trainers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <section id="Events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Guest Experiences</h2>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <p class="testimonial-text">"My stay at Luxury Grandeur was absolutely impeccable. The attention to detail, the staff's professionalism, and the exquisite dining experience made my vacation truly unforgettable. I can't wait to return!"</p>
+                    <p class="testimonial-author">- Nikhil vora , surat</p>
+                </div>
+                
+                <div class="testimonial active">
+                    <p class="testimonial-text">"The presidential suite exceeded all my expectations. The panoramic views, the luxurious amenities, and the personalized service made my business trip feel like a five-star vacation. Highly recommended!"</p>
+                    <p class="testimonial-author">- Yash pandav,delhi</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"We chose Luxury Grandeur for our wedding anniversary, and it was the perfect choice. The romantic dinner setup, the rose petal turndown service, and the champagne surprise made our celebration magical."</p>
+                    <p class="testimonial-author">- Ridham gaskata,mumbai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Booking Section -->
+    
+    <!-- Footer -->
+    <footer>
+        <section id="Contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Luxury haveen</h3>
+                    <p>Experience the epitome of luxury and hospitality at our award-winning hotel where every moment is crafted to perfection.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> LuxueyHaveen,kumbhargadh-fort road,kumbhargadh,rajeshthan</li>
+                        <li><i class="fas fa-phone"></i> +919909909999</li>
+                        <li><i class="fas fa-envelope"></i> info@luxuryhaveen.com</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Special Offers</a></li>
+                        <li><a href="#">Wellness &amp; Spa</a></li>
+                        <li><a href="#">Fine Dining</a></li>
+                        <li><a href="#">Events &amp; Weddings</a></li>
+                        <li><a href="#">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for exclusive offers and updates.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email Address" required="">
+                        </div>
+                        <button type="submit" class="book-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Luxury Grandeur Hotel. All Rights Reserved.</p>
+            </div>
+        </div>
+        </section>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Testimonial slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        let currentTestimonial = 0;
+        
+        function showTestimonial(index) {
+            testimonials.forEach(testimonial => testimonial.classList.remove('active'));
+            testimonials[index].classList.add('active');
+        }
+        
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }
+        
+        // Change testimonial every 5 seconds
+        setInterval(nextTestimonial, 5000);
+        
+        // Form date validation
+        const checkinInput = document.getElementById('checkin');
+        const checkoutInput = document.getElementById('checkout');
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        checkinInput.setAttribute('min', today);
+        
+        checkinInput.addEventListener('change', function() {
+            checkoutInput.setAttribute('min', this.value);
+        });
+    </script>
+
+</body>
+</html>

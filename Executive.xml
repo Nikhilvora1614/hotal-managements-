@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rooms>
+  <room>
+    <id>2</id>
+    <type>Royal Executive Suite</type>
+    <price>12000</price>
+    <description>Elegant suite with jacuzzi, city skyline views, and VIP lounge access.</description>
+  </room>
+</rooms>

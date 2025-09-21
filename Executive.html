@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title> Booking</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+  }
+  .container {
+    max-width: 500px;
+    background-color: rgba(0, 0, 0, 0.85);
+    margin: 60px auto;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #d4af37;
+  }
+  label {
+    display: block;
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 1.1em;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  select {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1em;
+    outline: none;
+    background-color: #1e2f40;
+    color: #fff;
+    transition: background-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="date"]:focus,
+  select:focus {
+    background-color: #3a5368;
+  }
+  button {
+    margin-top: 30px;
+    width: 100%;
+    padding: 15px;
+    background: #d4af37;
+    color: #000;
+    font-weight: 700;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    transition: background 0.4s ease;
+  }
+  button:hover {
+    background: #b28a17;
+  }
+  .error {
+    margin-top: 10px;
+    color: #ff5c5c;
+  }
+  .room-desc {
+    margin-top: 6px;
+    font-style: italic;
+    font-size: 0.9em;
+    color: #ccc;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Booking....</h1>
+  <form id="bookingForm" action="process_booking.php" method="POST">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" name="fullName" required />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="checkin">Check-in Date</label>
+    <input type="date" id="checkin" name="checkin" required />
+
+    <label for="checkout">Check-out Date</label>
+    <input type="date" id="checkout" name="checkout" required />
+
+    <label for="roomSelect">Select Room</label>
+    <select id="roomSelect" name="roomSelect" required>
+      <option value="">Loading rooms...</option>
+    </select>
+    <div id="roomDesc" class="room-desc"></div>
+
+    <button type="submit">Book Now</button>
+    <div id="errorMsg" class="error"></div>
+  </form>
+</div>
+
+<script>
+  const roomSelect = document.getElementById('roomSelect');
+  const roomDesc = document.getElementById('roomDesc');
+  const errorMsg = document.getElementById('errorMsg');
+  const bookingForm = document.getElementById('bookingForm');
+
+  // Load rooms from XML
+  fetch('Executive.xml')
+    .then(response => response.text())
+    .then(xmlStr => (new DOMParser()).parseFromString(xmlStr, "text/xml"))
+    .then(xml => {
+      const rooms = xml.getElementsByTagName('room');
+      roomSelect.innerHTML = '<option value="">Select a room</option>';
+
+      Array.from(rooms).forEach(room => {
+        const id = room.getElementsByTagName('id')[0].textContent;
+        const type = room.getElementsByTagName('type')[0].textContent;
+        const price = room.getElementsByTagName('price')[0].textContent;
+        const description = room.getElementsByTagName('description')[0].textContent;
+
+        const option = document.createElement('option');
+        option.value = id;
+        option.textContent = `${type} - ₹${price} per night`;
+        option.dataset.description = description;
+        roomSelect.appendChild(option);
+      });
+    })
+    .catch(() => {
+      roomSelect.innerHTML = '<option value="">Unable to load rooms</option>';
+    });
+
+  // Show selected room description
+  roomSelect.addEventListener('change', () => {
+    const selectedOption = roomSelect.selectedOptions[0];
+    roomDesc.textContent = selectedOption ? selectedOption.dataset.description || '' : '';
+  });
+
+  // Validate dates on submit
+  bookingForm.addEventListener('submit', (e) => {
+    errorMsg.textContent = '';
+    const checkinDate = new Date(document.getElementById('checkin').value);
+    const checkoutDate = new Date(document.getElementById('checkout').value);
+
+    if (checkoutDate <= checkinDate) {
+      e.preventDefault();
+      errorMsg.textContent = 'Check-out date must be after the check-in date.';
+    }
+  });
+</script>
+</body>
+</html>
+

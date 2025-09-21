@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rooms>
+  <room>
+    <id>3</id>
+    <type>Deluxe King Room</type>
+    <price>8000</price>
+    <description>Spacious room with king-size bed, premium amenities, and comfortable seating area.</description>
+  </room>
+</rooms>
